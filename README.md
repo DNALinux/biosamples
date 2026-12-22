@@ -1,6 +1,8 @@
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25534037.svg)](https://doi.org/10.5281/zenodo.25534037)
+
 # biosamples
 
-A reference collection of real sample files for every bioinformatics file format — one folder per format, with different kinds/variants of that format inside.
+A reference collection of real sample files for every bioinformatics file format — one folder per format, with different kinds/variants of that format inside. It is part of the [DNALinux](https://dnalinux.com/) project.
 
 Use it as a test corpus for parsers, scripts and pipelines: every file is a real file pulled from real tools, public repos and public data repositories (sources listed under each folder below).
 
@@ -133,3 +135,9 @@ All files come from (in order of commits):
 8. [sbmlteam/libsbml](https://github.com/sbmlteam/libsbml), [BioPAX/Paxtools](https://github.com/BioPAX/Paxtools), [openbabel/openbabel](https://github.com/openbabel/openbabel), [scverse/anndata](https://github.com/scverse/anndata), [10x Genomics](https://cf.10xgenomics.com/) samples
 
 If you want any file added or replaced (bigger real-world examples, other variants), grab a file from the source and drop it in the matching folder.
+
+## How to Cite
+
+If you use biosamples in your research, please cite:
+
+> Bassi, S., & González, V. (2026). biosamples [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25534037
