@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+title: biosamples
+message: "If you use this collection of sample files, please cite it as below."
+type: software
+authors:
+  - given-names: Sebastian
+    family-names: Bassi
+    affiliation: Toyoko LLC
+    orcid: "https://orcid.org/0000-0002-2241-2001"
+  - given-names: Virginia
+    family-names: González
+    affiliation: Toyoko LLC
+    orcid: "https://orcid.org/0000-0002-1725-001X"
+repository-code: "https://github.com/DNALinux/biosamples"
+url: "https://github.com/DNALinux/biosamples"
+license: MIT
+version: v2026-12-22
+date-released: "2026-12-22"
+keywords:
+  - bioinformatics
+  - file-formats
+  - sample-files
+  - fasta
+  - sequencing
+abstract: >-
+  A reference collection of real sample files for every bioinformatics file
+  format, organized in one folder per format with different variants of each
+  format inside. Useful as a test corpus for parsers, scripts and pipelines.
