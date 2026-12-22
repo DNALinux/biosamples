@@ -16,6 +16,10 @@ url: "https://github.com/DNALinux/biosamples"
 license: MIT
 version: v2026-12-22
 date-released: "2026-12-22"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25534037
+    description: "Sample file collection (Zenodo)"
 keywords:
   - bioinformatics
   - file-formats
