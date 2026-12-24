@@ -62,7 +62,8 @@ def test_list_formats_filter():
 
 
 def test_skill_references_complete(catalog_data):
-    skill = config.repo_root() / "skill" / "biosamples"
+    skill = config.skill_root()
+    assert skill == config.repo_root() / "app" / "skill" / "biosamples"
     index = (skill / "references" / "format-index.md").read_text(encoding="utf-8")
     assert len(catalog_data["formats"]) <= index.count("](formats/")
     for f in catalog_data["formats"]:
@@ -89,3 +90,27 @@ def test_read_sample_and_path_safety():
     assert png["truncated"] is True
     gz = catalog.read_sample("fastq", "example.fastq.gz", mode="hex", max_bytes=16)
     assert "1f 8b" in gz["content"]
+
+
+def test_relative_markdown_links_resolve(catalog_data):
+    import re
+    root = Path(catalog_data["_root"])
+    files = [root.parent / "README.md"] + [root / f["slug"] / "README.md" for f in catalog_data["formats"]]
+    pat = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
+    broken = []
+    for md in files:
+        text = md.read_text(encoding="utf-8")
+        text = re.sub(r"```.*?```", "", text, flags=re.S)
+        text = re.sub(r"`[^`\n]*`", "", text)
+        for target in pat.findall(text):
+            target = target.strip().split()[0]
+            if target.startswith(("http://", "https://", "mailto:", "#")):
+                continue
+            path = target.split("#", 1)[0]
+            if not path or path.startswith("{{"):
+                continue
+            base = md.parent if md.name != "README.md" or md.parent == root.parent else md.parent
+            candidate = (md.parent / path).resolve()
+            if not candidate.exists():
+                broken.append((str(md.relative_to(root.parent)), target))
+    assert not broken, broken[:20]

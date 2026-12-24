@@ -8,7 +8,9 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from biosamples import service
+from biosamples import config, service
+
+CORPUS = config.corpus_root()
 from biosamples.serve import create_app, create_asgi_app
 
 
@@ -55,7 +57,7 @@ def test_health_and_html_pages(client):
 def test_download_and_path_safety(client):
     r = client.get("/formats/fastq/files/example.fastq")
     assert r.status_code == 200
-    assert r.content == Path("fastq/example.fastq").read_bytes()
+    assert r.content == (CORPUS / "fastq/example.fastq").read_bytes()
     assert "attachment" in r.headers["content-disposition"]
 
     # encoded traversal and odd paths are rejected
@@ -97,7 +99,7 @@ def test_api_formats_and_search(client):
 
 
 def test_detect_api_multipart_json_base64_and_raw(client):
-    data = Path("fastq/example.fastq").read_bytes()
+    data = (CORPUS / "fastq/example.fastq").read_bytes()
     r = client.post("/api/detect", files={"file": ("example.fastq", data)})
     assert r.status_code == 200
     body = r.json()
@@ -122,7 +124,7 @@ def test_detect_api_multipart_json_base64_and_raw(client):
 
 
 def test_validate_api_and_forms(client):
-    data = Path("fastq/example.fastq").read_bytes()
+    data = (CORPUS / "fastq/example.fastq").read_bytes()
     r = client.post("/api/validate", files={"file": ("example.fastq", data)},
                     data={"format": "fastq"})
     assert r.status_code == 200
@@ -184,7 +186,7 @@ def test_fixtures_api_zip_manifest_and_hashes(client):
     manifest = json.loads(zf.read("manifest.json"))
     assert manifest["count"] == 1
     entry = manifest["files"][0]
-    src = Path("qual/example.qual")
+    src = (CORPUS / "qual/example.qual")
     assert entry["sha256"] == hashlib.sha256(src.read_bytes()).hexdigest()
     assert zf.read("qual/example.qual") == src.read_bytes()
 
@@ -197,7 +199,7 @@ def test_fixtures_api_zip_manifest_and_hashes(client):
     zf = zipfile.ZipFile(io.BytesIO(r.content))
     assert "fastq/example.fastq" in zf.namelist()
     assert "fastq/tricky.fastq" not in zf.namelist()
-    assert zf.read("fastq/example.fastq") == Path("fastq/example.fastq").read_bytes()
+    assert zf.read("fastq/example.fastq") == (CORPUS / "fastq/example.fastq").read_bytes()
 
     assert client.get("/api/fixtures?formats=nope").status_code == 404
     assert client.get("/api/fixtures").status_code in (400, 422)

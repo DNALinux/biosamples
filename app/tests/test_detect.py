@@ -1,8 +1,13 @@
 import base64
 
+from pathlib import Path
+
 import pytest
 
+from biosamples import config
 from biosamples.detect import detect_bytes, detect_path
+
+CORPUS = config.corpus_root()
 
 # Companion files stored in a folder whose content is a different format.
 COMPANIONS = {
@@ -17,7 +22,7 @@ COMPANIONS = {
 
 
 def test_detect_corpus_files(catalog_data):
-    root = detect_path.__globals__["Path"](catalog_data["_root"])
+    root = Path(catalog_data["_root"])
     correct = 0
     failures = []
     for f in catalog_data["formats"]:
@@ -99,7 +104,7 @@ KEY_BYTES = [
 
 @pytest.mark.parametrize("expected,rel", KEY_BYTES)
 def test_detect_by_content_without_filename(catalog_data, expected, rel):
-    data = (catalog_data["_root"] and (__import__("pathlib").Path(catalog_data["_root"]) / rel)).read_bytes()
+    data = ((CORPUS) / rel).read_bytes()
     res = detect_bytes(data)  # filename deliberately None
     cands = res["candidates"]
     assert cands, rel

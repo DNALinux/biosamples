@@ -5,7 +5,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-# Top-level directories that are part of the service/repo, not the corpus.
+# Top-level directories that are not part of the corpus (kept for legacy callers).
 NON_CORPUS_DIRS = {
     ".git",
     ".github",
@@ -22,15 +22,26 @@ NON_CORPUS_DIRS = {
 
 
 def repo_root() -> Path:
-    """Return the checkout root if running from a source tree, else cwd."""
+    """Return the repository root.
+
+    Source layout: <repo>/app/src/biosamples/config.py, so the repo root is three
+    levels above the package directory. Installed/container layouts fall back to cwd
+    (the container working directory holds README.md and the app/ directory).
+    """
     here = Path(__file__).resolve()
-    # src/biosamples/config.py -> repo root is three levels up
-    candidate = here.parents[2]
-    if (candidate / "fastq" / "README.md").exists():
+    candidate = here.parents[3]
+    if (candidate / "formats" / "fastq" / "README.md").exists() or \
+            ((candidate / "app" / "pyproject.toml").exists() and (candidate / "README.md").exists()):
         return candidate
     cwd = Path.cwd()
-    if (cwd / "fastq" / "README.md").exists():
+    if (cwd / "formats" / "fastq" / "README.md").exists():
         return cwd
+    if (cwd / "README.md").exists() and (cwd / "app").is_dir():
+        return cwd
+    if (cwd / "pyproject.toml").exists() and (cwd / "src").is_dir():
+        return cwd.parent
+    if (candidate / "formats").is_dir():
+        return candidate
     return candidate
 
 
@@ -41,7 +52,7 @@ def corpus_root() -> Path:
     container = Path("/srv/biosamples/corpus")
     if container.exists():
         return container
-    return repo_root()
+    return repo_root() / "formats"
 
 
 def catalog_path() -> Path:
@@ -51,7 +62,7 @@ def catalog_path() -> Path:
     container = Path("/srv/biosamples/catalog/catalog.json")
     if container.exists():
         return container
-    return repo_root() / "catalog" / "catalog.json"
+    return repo_root() / "app" / "catalog" / "catalog.json"
 
 
 def work_dir() -> Path:
@@ -68,7 +79,7 @@ def skill_root() -> Path:
     env = os.environ.get("BIOSAMPLES_SKILL")
     if env:
         return Path(env)
-    candidate = repo_root() / "skill" / "biosamples"
+    candidate = repo_root() / "app" / "skill" / "biosamples"
     if candidate.exists():
         return candidate
     return Path(__file__).resolve().parent / "skill" / "biosamples"

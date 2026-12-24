@@ -1,1 +1,1 @@
-fasta/TAIR10_seq_20101214_updated filter=lfs diff=lfs merge=lfs -text
+formats/fasta/TAIR10_seq_20101214_updated filter=lfs diff=lfs merge=lfs -text

@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-REPO = Path(__file__).resolve().parents[1]
-CORPUS = REPO
+REPO = Path(__file__).resolve().parents[2]
+CORPUS = REPO / "formats"
 
 
 @pytest.fixture(scope="session", autouse=True)

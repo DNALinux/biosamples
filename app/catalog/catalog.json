@@ -2,7 +2,7 @@
  "schema_version": 1,
  "meta": {
   "name": "biosamples",
-  "description": "A reference collection of real sample files for every bioinformatics file format — one folder per format, with different kinds/variants of that format inside. It is part of the [DNALinux](https://dnalinux.com/) project.",
+  "description": "A reference collection of real sample files for every bioinformatics file format — one folder per format inside [`formats/`](formats/), with different kinds/variants of that format inside. It is part of the [DNALinux](https://dnalinux.com/) project.",
   "version": "v2026-12-22",
   "date-released": "2026-12-22",
   "license": "MIT"

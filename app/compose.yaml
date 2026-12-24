@@ -1,9 +1,11 @@
 services:
   biosamples:
-    build: .
+    build:
+      context: ..
+      dockerfile: app/Dockerfile
     image: biosamples:latest
     ports:
       - "8000:8000"
     volumes:
-      - ./work:/work
+      - ../work:/work
     restart: unless-stopped

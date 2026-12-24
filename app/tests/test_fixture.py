@@ -4,7 +4,9 @@ import zipfile
 from io import BytesIO
 from pathlib import Path
 
-from biosamples import catalog, cli, service
+from biosamples import catalog, cli, config, service
+
+CORPUS = config.corpus_root()
 
 
 def test_cli_fixture_export(tmp_path, capsys):
@@ -15,7 +17,7 @@ def test_cli_fixture_export(tmp_path, capsys):
     assert payload["count"] == 1
     exported = Path(payload["exported"][0]["exported"])
     assert exported == out / "fastq" / "example.fastq"
-    src = Path("fastq/example.fastq").read_bytes()
+    src = (CORPUS / "fastq/example.fastq").read_bytes()
     assert exported.read_bytes() == src
     assert payload["exported"][0]["sha256"] == hashlib.sha256(src).hexdigest()
 
@@ -32,7 +34,7 @@ def test_build_fixture_zip_hashes(catalog_data):
     zf = zipfile.ZipFile(BytesIO(data))
     manifest = json.loads(zf.read("manifest.json"))
     assert manifest["count"] == 1
-    assert manifest["files"][0]["sha256"] == hashlib.sha256(Path("qual/example.qual").read_bytes()).hexdigest()
+    assert manifest["files"][0]["sha256"] == hashlib.sha256((CORPUS / "qual/example.qual").read_bytes()).hexdigest()
 
 
 def test_service_export_fixtures_workdir_only(workdir):
@@ -50,10 +52,10 @@ def test_service_export_fixtures_workdir_only(workdir):
 def test_cli_detect_validate_list(capsys):
     assert cli.main(["list", "fastq"]) == 0
     assert "fastq" in capsys.readouterr().out
-    assert cli.main(["detect", "fastq/example.fastq"]) == 0
+    assert cli.main(["detect", str(CORPUS / "fastq/example.fastq")]) == 0
     out = json.loads(capsys.readouterr().out)
     assert out["candidates"][0]["slug"] == "fastq"
-    assert cli.main(["validate", "fastq/example.fastq", "--format", "fastq"]) == 0
+    assert cli.main(["validate", str(CORPUS / "fastq/example.fastq"), "--format", "fastq"]) == 0
     out = json.loads(capsys.readouterr().out)
     assert out["valid"] is True
 

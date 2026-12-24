@@ -6,7 +6,10 @@ from pathlib import Path
 
 import pytest
 
+from biosamples import config
 from biosamples.mcp_server import create_mcp_server
+
+CORPUS = config.corpus_root()
 
 TOOL_NAMES = {
     "list_formats", "search_formats", "get_format", "list_samples", "read_sample",
@@ -53,7 +56,7 @@ def test_tool_list_and_reference_tools(workdir):
 
 def test_detect_and_validate_tools(workdir):
     mcp = create_mcp_server()
-    data = Path("fastq/example.fastq").read_bytes()
+    data = (CORPUS / "fastq/example.fastq").read_bytes()
     b64 = base64.b64encode(data).decode()
 
     res = call(mcp, "detect_format", {"content_base64": b64, "filename": "example.fastq"})
@@ -93,7 +96,7 @@ def test_export_fixture_tools(workdir):
     entry = res["exported"][0]
     exported = Path(entry["exported"])
     assert exported == workdir / "fx" / "fastq" / "example.fastq"
-    assert exported.read_bytes() == Path("fastq/example.fastq").read_bytes()
+    assert exported.read_bytes() == (CORPUS / "fastq/example.fastq").read_bytes()
     assert entry["sha256"] == hashlib.sha256(exported.read_bytes()).hexdigest()
 
     res = call(mcp, "export_fixtures", {"slugs": ["qual", "fastq"], "dest_dir": "fx2"})

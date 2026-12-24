@@ -194,9 +194,10 @@ def build_format(folder: Path, corpus: Path) -> Dict[str, Any]:
     }
 
 
-def read_root_meta(corpus: Path) -> Dict[str, Any]:
+def read_root_meta() -> Dict[str, Any]:
     meta: Dict[str, Any] = {"name": "biosamples"}
-    readme = corpus / "README.md"
+    root = config.repo_root()
+    readme = root / "README.md"
     if readme.exists():
         text = readme.read_text(encoding="utf-8")
         m = re.search(r"^# (.+)$", text, re.M)
@@ -205,7 +206,7 @@ def read_root_meta(corpus: Path) -> Dict[str, Any]:
         m = re.search(r"^A reference collection.*$", text, re.M)
         if m:
             meta["description"] = m.group(0).strip()
-    cff = corpus / "CITATION.cff"
+    cff = root / "CITATION.cff"
     if cff.exists():
         text = cff.read_text(encoding="utf-8")
         for key in ("version", "date-released", "license"):
@@ -223,7 +224,7 @@ def build_catalog(corpus: Optional[Path] = None) -> Dict[str, Any]:
     total_bytes = sum(x["size"] for f in fmt_list for x in f["files"])
     return {
         "schema_version": 1,
-        "meta": read_root_meta(corpus),
+        "meta": read_root_meta(),
         "stats": {
             "formats": len(fmt_list),
             "files": total_files,

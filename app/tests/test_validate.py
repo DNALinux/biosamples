@@ -3,7 +3,10 @@ from pathlib import Path
 
 import pytest
 
+from biosamples import config
 from biosamples.validate import validate_bytes, validate_path
+
+CORPUS = config.corpus_root()
 
 COMPANIONS = {
     "maf/bigMaf.as",
@@ -53,11 +56,11 @@ def test_fastq_valid_and_corrupt():
 
 
 def test_gzip_and_bgzf():
-    inner = Path("fastq/example.fastq").read_bytes()
+    inner = (CORPUS / "fastq/example.fastq").read_bytes()
     res = validate_bytes(gzip.compress(inner), "fastq")
     assert res["valid"]
     assert any(c["name"] == "gzip" for c in res["checks"])
-    bgzf = Path("bgzf/bgziptest.txt.gz").read_bytes()
+    bgzf = (CORPUS / "bgzf/bgziptest.txt.gz").read_bytes()
     res = validate_bytes(bgzf, "bgzf")
     assert res["valid"]
     # corrupt a block CRC / length
@@ -67,23 +70,23 @@ def test_gzip_and_bgzf():
 
 
 def test_xml_validation():
-    xml = Path("mzml/tiny.pwiz.1.1.mzML").read_bytes()
+    xml = (CORPUS / "mzml/tiny.pwiz.1.1.mzML").read_bytes()
     assert validate_bytes(xml, "mzml")["valid"]
     assert validate_bytes(xml[:-40], "mzml")["valid"] is False
     assert validate_bytes(b"<notxml>", "mzml")["valid"] is False
-    wrong = Path("phyloxml/example.xml").read_bytes()
+    wrong = (CORPUS / "phyloxml/example.xml").read_bytes()
     res = validate_bytes(wrong, "mzml")
     assert res["valid"] is False
     assert any("root" in e for e in res["errors"])
 
 
 def test_gff_sam_vcf_bed_corruptions():
-    gff = Path("gff/canonical.eden.sorted.gff3").read_bytes()
+    gff = (CORPUS / "gff/canonical.eden.sorted.gff3").read_bytes()
     assert validate_bytes(gff, "gff")["valid"]
     bad = b"chr1\tsrc\tgene\t10\t20\n"
     res = validate_bytes(bad, "gff")
     assert res["valid"] is False and "columns" in res["errors"][0]
-    sam = Path("sam/sam1.sam").read_bytes()
+    sam = (CORPUS / "sam/sam1.sam").read_bytes()
     assert validate_bytes(sam, "sam")["valid"]
     bad_sam = b"r1\t0\tchr1\t10\t60\t10Z\t*\t0\t0\tACGT\tIIII\n"
     res = validate_bytes(bad_sam, "sam")
@@ -98,7 +101,7 @@ def test_gff_sam_vcf_bed_corruptions():
 
 
 def test_png_magic_and_crc():
-    png = Path("png/scatter.png").read_bytes()
+    png = (CORPUS / "png/scatter.png").read_bytes()
     assert validate_bytes(png, "png")["valid"]
     bad_sig = b"\x00" + png[1:]
     res = validate_bytes(bad_sig, "png")
@@ -121,12 +124,12 @@ def test_unsupported_and_auto():
 
 
 def test_documented_quirks_are_warnings():
-    res = validate_bytes(Path("gct/affy_human.gct").read_bytes(), "gct")
+    res = validate_bytes((CORPUS / "gct/affy_human.gct").read_bytes(), "gct")
     assert res["valid"] is True
     assert any("header says 75 rows" in w for w in res["warnings"])
-    res = validate_bytes(Path("msf/DOA_prot.msf").read_bytes(), "msf")
+    res = validate_bytes((CORPUS / "msf/DOA_prot.msf").read_bytes(), "msf")
     assert res["valid"] is True
     assert any("MSF: 62" in w for w in res["warnings"])
-    res = validate_bytes(Path("vcf/vcfexampleV3.2.vcf").read_bytes(), "vcf")
+    res = validate_bytes((CORPUS / "vcf/vcfexampleV3.2.vcf").read_bytes(), "vcf")
     assert res["valid"] is True
     assert any("non-standard header" in w for w in res["warnings"])

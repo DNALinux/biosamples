@@ -3,10 +3,13 @@
 .claude
 .venv
 venv
+app/.venv
+app/tests
+app/catalog/catalog.json
+app/skill/biosamples/references
+**/__pycache__
 __pycache__
 *.pyc
 .pytest_cache
 .biosamples-work
-tests
-catalog/catalog.json
-skill/biosamples/references
+work

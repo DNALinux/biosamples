@@ -5,27 +5,26 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PIP_NO_CACHE_DIR=1 \
     BIOSAMPLES_CORPUS=/srv/biosamples/corpus \
     BIOSAMPLES_CATALOG=/srv/biosamples/catalog/catalog.json \
-    BIOSAMPLES_SKILL=/srv/biosamples/skill/biosamples \
+    BIOSAMPLES_SKILL=/srv/biosamples/app/skill/biosamples \
     BIOSAMPLES_WORK=/work
 
 WORKDIR /srv/biosamples
 
 # Minimal runtime deps; h5py wheels include libhdf5.
-COPY pyproject.toml ./
-COPY src ./src
-RUN pip install --no-cache-dir .
+COPY app/pyproject.toml ./app/pyproject.toml
+COPY app/src ./app/src
+RUN pip install --no-cache-dir ./app
 
-# Copy the repository (excluding service/test dirs via .dockerignore), move the
-# format folders into a read-only corpus directory, then build the catalog and
-# generated skill references.
-COPY . /srv/biosamples
-RUN mkdir -p /srv/biosamples/corpus /srv/biosamples/catalog /work \
-    && cd /srv/biosamples \
-    && for d in */; do d="${d%/}"; case "$d" in src|skill|scripts|tests|catalog|corpus|docs|work) ;; *) mv "$d" corpus/ ;; esac; done \
+# Corpus, app code, skill and repo metadata. Build context is the repository root.
+COPY formats ./corpus
+COPY app ./app
+COPY README.md LICENSE CITATION.cff ./
+
+RUN mkdir -p /srv/biosamples/catalog /work \
     && biosamples build-catalog \
     && chmod -R a-w /srv/biosamples/corpus \
     && useradd --create-home --shell /usr/sbin/nologin biosamples \
-    && chown -R biosamples:biosamples /work /srv/biosamples/catalog /srv/biosamples/skill
+    && chown -R biosamples:biosamples /work /srv/biosamples/catalog /srv/biosamples/app/skill
 
 USER biosamples
 WORKDIR /srv/biosamples
