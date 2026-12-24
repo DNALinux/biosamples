@@ -8,10 +8,10 @@ InChI interoperate through Open Babel and RDKit.
 
 ```text
 FormulaTest.smi                                                   2.1 KB
-README.md                                                         0.7 KB
+README.md                                                         0.8 KB
 aromatics.smi                                                     1.4 KB
 ```
 
-**Where they come from:** `FormulaTest.smi`, `aromatics.smi` from [openbabel test data]({OB}).
+**Where they come from:** `FormulaTest.smi`, `aromatics.smi` from [openbabel test data](https://github.com/openbabel/openbabel/tree/master/test).
 
 **Reference files:** Spec: the [Daylight SMILES](https://www.daylight.com/dayhtml/doc/theory/theory.smiles.html) theory page; [OpenSMILES](http://opensmiles.org/opensmiles/spec-3.0.html) is the open standard.

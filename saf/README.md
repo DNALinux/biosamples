@@ -7,10 +7,10 @@ human-editable fallback.
 **Files here (2):**
 
 ```text
-README.md                                                         0.4 KB
+README.md                                                         0.6 KB
 saf1.txt                                                          3.6 KB
 ```
 
-**Where they come from:** `saf1.txt` from [Biopython Tests/Saf]({BP}).
+**Where they come from:** `saf1.txt` from [Biopython Tests/Saf](https://github.com/biopython/biopython/tree/master/Tests/Saf).
 
 **Reference files:** Format reference: Biopython `Bio.AlignIO` SAF reader docs.

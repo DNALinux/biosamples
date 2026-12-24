@@ -6,10 +6,10 @@ working group (2011), a compact binary alternative to mzML supported by ProteoWi
 **Files here (2):**
 
 ```text
-README.md                                                         0.4 KB
+README.md                                                         0.6 KB
 tiny.pwiz.1.1.mz5                                                58.4 KB
 ```
 
-**Where they come from:** `tiny.pwiz.1.1.mzML` converted by ProteoWizard's example_data set (from [pwiz]({PWIZ})).
+**Where they come from:** `tiny.pwiz.1.1.mzML` converted by ProteoWizard's example_data set (from [pwiz](https://github.com/ProteoWizard/pwiz/tree/master/example_data)).
 
 **Reference files:** Format reference: pwiz mz5 documentation.

@@ -8,10 +8,10 @@
 
 ```text
 NSsite3.ctl                                                       0.4 KB
-README.md                                                         0.6 KB
+README.md                                                         0.7 KB
 baseml.ctl                                                        1.7 KB
 ```
 
-**Where they come from:** `baseml.ctl` and `NSsite3.ctl` from [Biopython Tests/PAML]({BP}).
+**Where they come from:** `baseml.ctl` and `NSsite3.ctl` from [Biopython Tests/PAML](https://github.com/biopython/biopython/tree/master/Tests/PAML).
 
 **Reference files:** Format reference: the [PAML manual](http://abacus.gene.ucl.ac.uk/software/paml.html).

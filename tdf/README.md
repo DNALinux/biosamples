@@ -7,10 +7,10 @@ tracks.
 **Files here (2):**
 
 ```text
-README.md                                                         0.5 KB
+README.md                                                         0.6 KB
 wholeGenomeTest.tdf                                              1.62 MB
 ```
 
-**Where they come from:** `wholeGenomeTest.tdf` from [IGV testdata]({IGV}).
+**Where they come from:** `wholeGenomeTest.tdf` from [IGV testdata](https://github.com/igvteam/igv/tree/main/test/data).
 
 **Reference files:** Format reference: IGV [igvtools TDF](https://software.broadinstitute.org/software/igv/igvtools).

@@ -9,9 +9,9 @@ pipelines and the input of `reformat.pl`, HHalign, and web servers.
 
 ```text
 2uvo_hhblits.hhr                                                 37.2 KB
-README.md                                                         0.6 KB
+README.md                                                         0.8 KB
 ```
 
-**Where they come from:** `2uvo_hhblits.hhr` from [Biopython Tests/HHsuite]({BP}).
+**Where they come from:** `2uvo_hhblits.hhr` from [Biopython Tests/HHsuite](https://github.com/biopython/biopython/tree/master/Tests/HHsuite).
 
 **Reference files:** Format reference: the [HH-suite manual](https://github.com/soedinglab/hh-suite/wiki).

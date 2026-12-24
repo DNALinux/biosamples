@@ -7,10 +7,10 @@ it. `biosqldb-sqlite.sql` is the SQLite DDL instantiation.
 **Files here (2):**
 
 ```text
-README.md                                                         0.5 KB
+README.md                                                         0.7 KB
 biosqldb-sqlite.sql                                              14.1 KB
 ```
 
-**Where they come from:** `biosqldb-sqlite.sql` from [Biopython Tests/BioSQL]({BP}).
+**Where they come from:** `biosqldb-sqlite.sql` from [Biopython Tests/BioSQL](https://github.com/biopython/biopython/tree/master/Tests/BioSQL).
 
 **Reference files:** Spec: [biosql.org](https://biosql.org/) schema documentation (mysql and postgres DDLs also exist).

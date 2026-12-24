@@ -8,11 +8,11 @@ tools.
 **Files here (3):**
 
 ```text
-README.md                                                         0.7 KB
+README.md                                                         0.8 KB
 affy_human.gct                                                    5.3 KB
 igv_test2.gct                                                     0.3 KB
 ```
 
-**Where they come from:** `affy_human.gct`, `igv_test2.gct` from [IGV testdata]({IGV}).
+**Where they come from:** `affy_human.gct`, `igv_test2.gct` from [IGV testdata](https://github.com/igvteam/igv/tree/main/test/data).
 
 **Reference files:** Format reference: GenePattern [GCT file documentation](https://software.broadinstitute.org/cancer/software/genepattern/file-formats-guide#GCT).

@@ -10,10 +10,10 @@ MUSCLE's `-in msf/pir` readers.
 ```text
 DMA_nuc.pir                                                       2.4 KB
 DMB_prot.pir                                                      1.4 KB
-README.md                                                         0.7 KB
+README.md                                                         0.9 KB
 clustalw.pir                                                      5.1 KB
 ```
 
-**Where they come from:** `DMA_nuc.pir`, `DMB_prot.pir`, `clustalw.pir` from [Biopython Tests/NBRF]({BP}).
+**Where they come from:** `DMA_nuc.pir`, `DMB_prot.pir`, `clustalw.pir` from [Biopython Tests/NBRF](https://github.com/biopython/biopython/tree/master/Tests/NBRF).
 
 **Reference files:** Format reference: PIR documentation (Atlas appendix) and BioPython's NBRF chapter.

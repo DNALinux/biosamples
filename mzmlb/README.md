@@ -7,10 +7,10 @@ recommended for very large raw repositories.
 **Files here (2):**
 
 ```text
-README.md                                                         0.5 KB
+README.md                                                         0.6 KB
 tiny.pwiz.1.1.mzMLb                                              39.3 KB
 ```
 
-**Where they come from:** `tiny.pwiz.1.1.mzMLb` from [ProteoWizard example data]({PWIZ}).
+**Where they come from:** `tiny.pwiz.1.1.mzMLb` from [ProteoWizard example data](https://github.com/ProteoWizard/pwiz/tree/master/example_data).
 
 **Reference files:** Format reference: the mzMLb paper (Journal of Proteomics & Bioinformatics, 2019).

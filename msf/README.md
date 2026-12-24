@@ -9,10 +9,10 @@ many converters.
 
 ```text
 DOA_prot.msf                                                      4.8 KB
-README.md                                                         0.6 KB
+README.md                                                         0.7 KB
 W_prot.msf                                                        2.3 KB
 ```
 
-**Where they come from:** `DOA_prot.msf`, `W_prot.msf` from [Biopython Tests/msf]({BP}).
+**Where they come from:** `DOA_prot.msf`, `W_prot.msf` from [Biopython Tests/msf](https://github.com/biopython/biopython/tree/master/Tests/msf).
 
 **Reference files:** Format reference: the GCG/Wisconsin manual (MSF format appendix).

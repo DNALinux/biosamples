@@ -8,13 +8,13 @@ Bio.Phylo, ape/R, dendropy et al.
 **Files here (5):**
 
 ```text
-README.md                                                         0.9 KB
+README.md                                                         1.1 KB
 int_node_labels.nwk                                               1.0 KB
 neighbor_trees.tre                                                0.5 KB
 nj.tre                                                            0.1 KB
 upgma.tre                                                         0.1 KB
 ```
 
-**Where they come from:** `int_node_labels.nwk` from [Biopython Tests/Nexus]({BP}); `.tre` files (`nj.tre`, `upgma.tre`, `neighbor_trees.tre`) from [Biopython Tests/TreeConstruction]({BP}).
+**Where they come from:** `int_node_labels.nwk` from [Biopython Tests/Nexus](https://github.com/biopython/biopython/tree/master/Tests/Nexus); `.tre` files (`nj.tre`, `upgma.tre`, `neighbor_trees.tre`) from [Biopython Tests/TreeConstruction](https://github.com/biopython/biopython/tree/master/Tests/TreeConstruction).
 
 **Reference files:** Formal grammar: the [Newick standard](http://evolution.genetics.washington.edu/phylip/newicktree.html).

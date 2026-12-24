@@ -8,9 +8,9 @@ MEME suite converters and RSAT.
 
 ```text
 MA0056.1.transfac                                                 0.2 KB
-README.md                                                         0.5 KB
+README.md                                                         0.6 KB
 ```
 
-**Where they come from:** `MA0056.1.transfac` from [Biopython Tests/motifs]({BP}).
+**Where they come from:** `MA0056.1.transfac` from [Biopython Tests/motifs](https://github.com/biopython/biopython/tree/master/Tests/motifs).
 
 **Reference files:** Format reference: TRANSFAC format description in the JASPAR/Biopython docs.

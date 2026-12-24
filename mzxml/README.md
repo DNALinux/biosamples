@@ -7,10 +7,10 @@ via ProteoWizard's msconvert.
 **Files here (2):**
 
 ```text
-README.md                                                         0.5 KB
+README.md                                                         0.6 KB
 testdata.mzXML                                                   18.0 KB
 ```
 
-**Where they come from:** `testdata.mzXML` from [matchms test spectra]({MSI}).
+**Where they come from:** `testdata.mzXML` from [matchms test spectra](https://github.com/matchms/matchms/tree/master/tests).
 
 **Reference files:** Legacy spec: [TPP mzXML docs](https://sashimi.sourceforge.net/schema_revision/mzXML_3.2/).
