@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ format.title }} · biosamples{% endblock %}
+{% block content %}
+<div class="crumbs"><a href="/">Formats</a> / {{ format.slug }}</div>
+<div class="format-layout">
+  <aside class="sidebar">
+    <h2>Sample files <span class="pill">{{ format.files|length }}</span></h2>
+    <ul class="file-list">
+      {% for file in format.files %}
+      <li>
+        <a href="/preview/{{ format.slug }}/{{ file.path }}" title="Preview {{ file.path }}">{{ file.path }}</a>
+        <span class="size">{{ file.size|filesize }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    <div class="actions">
+      <a class="button" href="/api/fixtures?formats={{ format.slug }}">Download fixture zip</a>
+      <a class="button" href="/detect?format={{ format.slug }}">Validate a file</a>
+    </div>
+    {% if format.warnings %}
+    <div class="warnings">
+      <strong>Catalog notes</strong>
+      <ul>{% for w in format.warnings %}<li>{{ w }}</li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+  </aside>
+  <article class="markdown">
+    {{ format.markdown|markdown|safe }}
+  </article>
+</div>
+{% endblock %}

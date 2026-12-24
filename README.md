@@ -141,3 +141,63 @@ If you want any file added or replaced (bigger real-world examples, other varian
 If you use biosamples in your research, please cite:
 
 > Bassi, S., & González, V. (2026). biosamples [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25534037
+
+## Container, skill and web app
+
+This repository also ships a containerized reference skill and service for the corpus:
+an MCP server for Claude/agents, a browsable web app, a REST API, format detection with
+confidence and evidence, structural validation, and test-fixture export.
+
+```bash
+docker build -t biosamples .
+docker run --rm -p 8000:8000 -v "$PWD/work:/work" biosamples
+# browse http://localhost:8000  ·  REST API at /api  ·  MCP (streamable HTTP) at /mcp
+```
+
+Other entry points in the same image:
+
+```bash
+# MCP over stdio (for Claude Code / Agent SDK MCP config)
+docker run -i --rm -v "$PWD/work:/work" biosamples mcp
+
+# export real samples as test fixtures
+docker run --rm -v "$PWD/work:/work" biosamples fixture fastq --out /work/fastq
+
+# CLI detection / validation against local files
+biosamples detect fastq/example.fastq
+biosamples validate fastq/example.fastq --format fastq
+```
+
+The `skill/biosamples/` folder is a Claude skill (`SKILL.md` plus generated
+`references/format-index.md` and `references/formats/<slug>.md` copies) that tells the
+agent how to use the MCP tools and falls back to the bundled READMEs. Copy or symlink it
+into `~/.claude/skills/biosamples` and add the container MCP server, for example:
+
+```json
+{
+  "mcpServers": {
+    "biosamples": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "-v", "/absolute/path/to/work:/work", "biosamples", "mcp"]
+    }
+  }
+}
+```
+
+Or connect over HTTP once the container is serving on port 8000: URL
+`http://localhost:8000/mcp/`.
+
+Development without Docker:
+
+```bash
+python -m venv .venv && . .venv/bin/activate
+pip install -e ".[dev]"
+biosamples build-catalog        # writes catalog/catalog.json and skill references
+pytest
+biosamples serve                # web app + REST + HTTP MCP on :8000
+```
+
+MCP tools: `list_formats`, `search_formats`, `get_format`, `list_samples`,
+`read_sample`, `detect_format`, `validate_file`, `export_fixture`, `export_fixtures`.
+REST endpoints mirror them (`/api/formats`, `/api/formats/<slug>`, `/api/search`,
+`/api/detect`, `/api/validate`, `/api/fixtures`, `/healthz`).

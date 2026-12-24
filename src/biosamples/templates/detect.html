@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Detect / Validate · biosamples{% endblock %}
+{% block content %}
+<h1>Detect or validate a file</h1>
+<p class="muted">Uploads are capped at 10 MB and processed in memory. Nothing is written to the corpus.</p>
+
+<div class="two-col">
+  <section class="panel">
+    <h2>Detect format</h2>
+    <form method="post" action="/detect" enctype="multipart/form-data">
+      <input type="file" name="file" required>
+      <button type="submit">Detect</button>
+    </form>
+    {% if detect_result %}
+    <h3>Result</h3>
+    {% if detect_result.candidates %}
+    <table class="table">
+      <thead><tr><th>Format</th><th>Confidence</th><th>Score</th><th>Evidence</th></tr></thead>
+      <tbody>
+      {% for c in detect_result.candidates %}
+      <tr>
+        <td><a href="/formats/{{ c.slug }}">{{ c.title }}</a> <code>{{ c.slug }}</code></td>
+        <td>{{ c.confidence }}</td>
+        <td>{{ c.score }}</td>
+        <td>{% for e in c.evidence %}<div class="ev">{{ e }}</div>{% endfor %}</td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p>No candidates.</p>
+    {% endif %}
+    {% endif %}
+  </section>
+
+  <section class="panel">
+    <h2>Validate structure</h2>
+    <form method="post" action="/validate" enctype="multipart/form-data">
+      <label for="format">Format</label>
+      <select name="format" id="format">
+        <option value="auto">auto-detect</option>
+        {% for f in all_formats %}
+        <option value="{{ f.slug }}" {% if selected_format == f.slug %}selected{% endif %}>{{ f.slug }} — {{ f.title }}</option>
+        {% endfor %}
+      </select>
+      <input type="file" name="file" required>
+      <button type="submit">Validate</button>
+    </form>
+    {% if validate_result %}
+    <h3>Result</h3>
+    <p>
+      <strong>{{ validate_result.format }}</strong>:
+      {% if not validate_result.supported %}
+        no structural validator available
+      {% elif validate_result.valid %}
+        <span class="ok">valid</span>
+      {% else %}
+        <span class="bad">invalid</span>
+      {% endif %}
+    </p>
+    {% if validate_result.errors %}
+      <h4>Errors</h4><ul class="errors">{% for e in validate_result.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+    {% endif %}
+    {% if validate_result.warnings %}
+      <h4>Warnings</h4><ul class="warnings-list">{% for w in validate_result.warnings %}<li>{{ w }}</li>{% endfor %}</ul>
+    {% endif %}
+    {% if validate_result.checks %}
+      <h4>Checks</h4>
+      <ul class="checks">{% for c in validate_result.checks %}<li>{% if c.ok %}✓{% else %}✗{% endif %} {{ c.name }}{% if c.detail %} — {{ c.detail }}{% endif %}</li>{% endfor %}</ul>
+    {% endif %}
+    {% endif %}
+  </section>
+</div>
+
+<div class="panel">
+  <h2>Programmatic use</h2>
+  <pre class="code"><code>curl -F file=@fastq/example.fastq {{ request_base }}/api/detect
+curl -F file=@fastq/example.fastq -F format=fastq {{ request_base }}/api/validate
+curl -o fastq.zip "{{ request_base }}/api/fixtures?formats=fastq"</code></pre>
+  <p class="muted">MCP clients can connect to <code>{{ request_base }}/mcp</code> (streamable HTTP).</p>
+</div>
+{% endblock %}

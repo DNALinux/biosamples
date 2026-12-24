@@ -1,0 +1,12 @@
+.git
+.gitignore
+.claude
+.venv
+venv
+__pycache__
+*.pyc
+.pytest_cache
+.biosamples-work
+tests
+catalog/catalog.json
+skill/biosamples/references

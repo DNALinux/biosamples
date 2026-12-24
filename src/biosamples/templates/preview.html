@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ sample.path }} · {{ slug }} · biosamples{% endblock %}
+{% block content %}
+<div class="crumbs"><a href="/">Formats</a> / <a href="/formats/{{ slug }}">{{ slug }}</a> / {{ sample.path }}</div>
+<h1>{{ sample.path }}</h1>
+<p class="muted">
+  {{ sample.size|filesize }} total · showing {{ sample.shown_bytes }} bytes
+  {% if sample.truncated %}(truncated){% endif %} ·
+  <a href="/preview/{{ slug }}/{{ sample.path }}?mode=text">text</a> ·
+  <a href="/preview/{{ slug }}/{{ sample.path }}?mode=hex">hex</a> ·
+  <a href="/formats/{{ slug }}/files/{{ sample.path }}">download</a>
+</p>
+<pre class="code"><code>{{ sample.content }}</code></pre>
+{% endblock %}

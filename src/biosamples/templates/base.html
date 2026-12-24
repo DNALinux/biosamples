@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}biosamples{% endblock %}</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/">biosamples</a>
+      <nav>
+        <a href="/">Formats</a>
+        <a href="/detect">Detect / Validate</a>
+        <a href="/api/formats">API</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      Reference corpus of bioinformatics file formats ·
+      <a href="https://github.com/DNALinux/biosamples">DNALinux/biosamples</a> ·
+      MIT License · MCP endpoint at <code>/mcp</code>
+    </div>
+  </footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>

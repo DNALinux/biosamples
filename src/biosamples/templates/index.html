@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}biosamples · format reference corpus{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Bioinformatics file formats, with real samples</h1>
+  <p>
+    {{ stats.formats }} formats · {{ stats.files }} real sample files ·
+    walkthroughs, gotchas, sources and runnable fixtures for parsers and agents.
+  </p>
+  <form class="search" method="get" action="/">
+    <input type="search" name="q" value="{{ q or '' }}" placeholder="Search formats, e.g. fastq, vcf, newick, mzml" aria-label="Search formats">
+    <button type="submit">Search</button>
+  </form>
+  {% if q %}<p class="muted">{{ formats|length }} match(es) for “{{ q }}” · <a href="/">clear</a></p>{% endif %}
+</section>
+
+<section class="grid">
+  {% for f in formats %}
+  <article class="card">
+    <h2><a href="/formats/{{ f.slug }}">{{ f.title }}</a></h2>
+    <div class="meta"><code>{{ f.slug }}/</code> · {{ f.file_count }} files</div>
+    <p>{{ f.summary[:220] }}{% if f.summary|length > 220 %}…{% endif %}</p>
+  </article>
+  {% else %}
+  <p>No formats match that query. Try <a href="/?q=fastq">fastq</a>.</p>
+  {% endfor %}
+</section>
+{% endblock %}

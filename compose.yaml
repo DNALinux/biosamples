@@ -1,0 +1,9 @@
+services:
+  biosamples:
+    build: .
+    image: biosamples:latest
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./work:/work
+    restart: unless-stopped
