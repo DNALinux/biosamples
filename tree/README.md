@@ -7,7 +7,7 @@ Bio.AlignIO can round-trip them.
 **Files here (3):**
 
 ```text
-README.md                                                         4.1 KB
+README.md                                                         4.0 KB
 conglycinin.dnd                                                   0.1 KB
 input4align.dnd                                                   0.1 KB
 ```
@@ -64,12 +64,12 @@ file has a tree name, support value, root indicator or internal label.
 
 ### Things a reader must cope with
 
-- **Whitespace splits tokens.** Every `(`, `)`, comma and branch length in
-  these files can land on its own line. Notice that the internal branch
-  length follows a closing parenthesis on the next line:
-  `AAH03888.1:0.02595)` then `:0.01993,`. A parser must ignore newlines
-  and whitespace between tokens instead of reading line by line. The
-  Newick standard only forbids blanks inside a name or branch length.
+- **Newlines split tokens.** Every `(` starts a new line, leaves end a
+  line, and an internal branch length can follow its closing parenthesis
+  on the next line: `AAH03888.1:0.02595)` then `:0.01993,`. A parser must
+  ignore newlines and whitespace between tokens instead of reading line by
+  line. The Newick standard only forbids blanks inside a name or a branch
+  length.
 - **Trifurcating roots.** Both files end in a three-way split at the root.
   This is the usual way to write an unrooted binary tree as a rooted
   Newick tree; do not treat the three-way root as a true polytomy with

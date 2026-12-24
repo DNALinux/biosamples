@@ -108,9 +108,10 @@ go:275.000000)gymnosperm:75.000000;
   characters except blanks, colons, semicolons, parentheses and square
   brackets, and says `_` becomes a blank when read. None of the names here
   use blanks, but `Taw+others` contains a `+`.
-- **Branch length units are not recorded.** Values run from `0.08531` to
-  `225.000000`; the files do not say whether these are substitutions per
-  site, years or another unit.
+- **Branch length units are not recorded.** Values range from `0.00000`
+  at roots and `0.01421` on an internal branch of `nj.tre` up to
+  `225.000000` in `int_node_labels.nwk`; the files do not say whether
+  these are substitutions per site, years or another unit.
 
 ## Sources
 

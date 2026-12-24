@@ -108,7 +108,7 @@ points to it. The third element is a network, not a tree:
 			<node id="tree3n9" label="tree3n9" otu="t4"/>
 ```
 
-Its edges include these two into `tree3n6`:
+Its edges end with these lines, including two that enter `tree3n6`:
 
 ```xml
 			<edge source="tree3n4" target="tree3n5" id="tree3e5" length="2"/>
@@ -148,9 +148,9 @@ second tree.
   attributes. `xml:base` supplies the base for relative IRIs, and the
   schema location is relative, so the schema is not resolvable from this
   folder alone.
-- **Large comments and unused declarations.** The file starts with an XML
-  comment referring to a `taxa.xml` that is not here, and contains a long
-  comment documenting the trees block. These are comments, not data.
+- **Large XML comments.** The file starts with a comment referring to a
+  `taxa.xml` that is not here, and contains a long comment documenting the
+  trees block. These are comments, not data.
 
 ## Sources
 

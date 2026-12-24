@@ -92,10 +92,10 @@ no internal node labels, support values or non-unit branch lengths.
   such as `obo:CDAO_0000026`; their meanings come only from the CDAO
   ontology. The `cdao:` prefix is declared but never used in the file; the
   terms are written with the `obo:` prefix.
-- **Relative IRIs.** Every subject and object is a relative IRI such as
-  `<tree0000001#node0000001>`. The file has no `@base`, so absolute IRIs
-  depend on the base URI supplied by the parser (Biopython uses a `file://`
-  URI for the file).
+- **Relative IRIs.** Tree, node, edge and TU resources are relative IRIs
+  such as `<tree0000001#node0000001>`. The file has no `@base`, so absolute
+  IRIs depend on the base URI supplied by the parser (Biopython uses a
+  `file://` URI for the file).
 - **Redundant reciprocal triples.** Each edge connection is recorded from
   both sides: the edge has `has_Parent_Node` and `has_Child_Node`, the
   child has `belongs_to_Edge_as_Child` and `has_Parent`, and the parent has
@@ -104,7 +104,8 @@ no internal node labels, support values or non-unit branch lengths.
 - **Branch lengths are annotations.** The edge itself has no length
   property; it points through `has_Annotation` to an `EdgeLength` node
   whose `has_Value` is `"1.0"^^xsd:decimal`. All 71 lengths in this file
-  are identical, so the tree topology is the only information carried.
+  are identical, so edge length carries no variation; the tree topology
+  and the 33 species labels are the information present.
 - **Non-binary nodes.** Of the 39 ancestral nodes, 32 have two child edges
   and 7 have only one child edge (`node0000002`, `node0000009`,
   `node0000015`, `node0000043`, `node0000047`, `node0000058`,

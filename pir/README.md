@@ -43,9 +43,10 @@ HLA:HLA00485 DMA*0101, 786 bases, 8F531764 checksum.
 ```
 
 It has four records with identifiers `HLA:HLA00485` to `HLA:HLA00488`
-and lengths 786, 564, 279 and 279 bases. Sequence lines have a leading
-space, five groups of ten bases separated by spaces, and a total width of
-55 characters. The first record ends:
+and lengths 786, 564, 279 and 279 bases. Sequence lines carry a leading
+space and groups of ten bases separated by spaces; full lines are 55
+characters wide, and the last line of each record is shorter and ends in
+`*`. The first record ends:
 
 ```text
  ATCATCTACT TCCGGAAGCC TTGCTCAGGT GACTGA*
